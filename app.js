@@ -41,7 +41,8 @@ const aGym=a.set==="gym1"||a.set==="gym2",bGym=b.set==="gym1"||b.set==="gym2";
 if(aGym&&bGym)return gymLeaderRank(a)-gymLeaderRank(b)||gymLeaderCardType(a)-gymLeaderCardType(b)||EXTRA_ORDER.indexOf(a.set)-EXTRA_ORDER.indexOf(b.set)||Number(a.number)-Number(b.number);
 const as=EXTRA_ORDER.indexOf(a.set),bs=EXTRA_ORDER.indexOf(b.set);
 if(as!==bs)return as-bs;
-return Number(a.number)-Number(b.number)
+const energyOrder=c=>c.category==="Energy"&&c.name==="Rainbow Energy"?82:c.category==="Energy"&&c.name==="Potion Energy"?17:Number(c.number);
+return energyOrder(a)-energyOrder(b)
 });
 for(let p=0;p<PAGES.length;p++)renderTabs(p);render()}catch(e){console.error(e);for(let p=0;p<PAGES.length;p++)$("status"+p).textContent="Could not load the card catalog. Please refresh the app while online."}}
 async function prepareOffline(){const all=[...cards,...extraCards];if(!all.length)return;$("offlineBtn").textContent="Preparing…";let ok=0;const cache=await caches.open("pokemon-tracker-images-v3");for(const c of all){try{const r=await fetch(c.image,{cache:"reload"});if(r.ok){await cache.put(c.image,r.clone());ok++}}catch{}}$("offlineBtn").textContent="Offline Ready ✓";$("status"+page).textContent="Offline package ready: "+ok+"/"+all.length+" card images cached."}
