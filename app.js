@@ -41,7 +41,7 @@ const aGym=a.set==="gym1"||a.set==="gym2",bGym=b.set==="gym1"||b.set==="gym2";
 if(aGym&&bGym)return gymLeaderRank(a)-gymLeaderRank(b)||gymLeaderCardType(a)-gymLeaderCardType(b)||EXTRA_ORDER.indexOf(a.set)-EXTRA_ORDER.indexOf(b.set)||Number(a.number)-Number(b.number);
 const as=EXTRA_ORDER.indexOf(a.set),bs=EXTRA_ORDER.indexOf(b.set);
 if(as!==bs)return as-bs;
-const energyOrder=c=>c.category==="Energy"&&c.name==="Rainbow Energy"?82:c.category==="Energy"&&c.name==="Potion Energy"?17:Number(c.number);
+const energyOrder=c=>c.category==="Energy"?({"Grass":1,"Fire":2,"Water":3,"Lightning":4,"Psychic":5,"Fighting":6,"Double Colorless":7,"Potion Energy":17,"Full Heal Energy":81,"Rainbow Energy":82}[c.name]??Number(c.number)):Number(c.number);
 return energyOrder(a)-energyOrder(b)
 });
 for(let p=0;p<PAGES.length;p++)renderTabs(p);render()}catch(e){console.error(e);for(let p=0;p<PAGES.length;p++)$("status"+p).textContent="Could not load the card catalog. Please refresh the app while online."}}
