@@ -32,13 +32,13 @@ async function load(){try{const [a,b,c]=await Promise.all([fetch("./cards.json",
 {leader:"Giovanni",names:["Giovanni","Giovanni's Last Resort"],gym:"Viridian City Gym"}
 ];
 const gymRocketNames=["The Rocket's Training Gym","Minion of Team Rocket","Rocket's Minefield Gym","Rocket's Secret Experiment"];
-const UNASSIGNED_GYM_ORDER=["Recall","Tickling Machine","Trash Exchange","Energy Flow","Master Ball","Max Revive","No Removal Gym","Narrow Gym","Chaos Gym","Resistance Gym"];\nconst gymLeaderRank=c=>{if(c.name==="Transparent Walls")return 3.5;if(c.name==="Warp Point")return 4.5;const group=GYM_TRAINER_GROUPS.findIndex(g=>g.names.includes(c.name));if(group>=0)return group;const gym=GYM_TRAINER_GROUPS.findIndex(g=>g.gym===c.name);if(gym>=0)return gym;if(gymRocketNames.includes(c.name))return 8;return 9};
+const UNASSIGNED_GYM_ORDER=["Recall","Tickling Machine","Trash Exchange","Energy Flow","Master Ball","Max Revive","No Removal Gym","Narrow Gym","Chaos Gym","Resistance Gym"];\nconst gymLeaderRank=c=>{const group=GYM_TRAINER_GROUPS.findIndex(g=>g.names.includes(c.name));if(group>=0)return group;const gym=GYM_TRAINER_GROUPS.findIndex(g=>g.gym===c.name);if(gym>=0)return gym;if(gymRocketNames.includes(c.name))return 8;return 9};
 const gymLeaderCardType=c=>GYM_TRAINER_GROUPS.some(g=>g.gym===c.name)?1:0;
 extraCards.sort((a,b)=>{
 const ac=a.category==="Energy"?0:1,bc=b.category==="Energy"?0:1;
 if(ac!==bc)return ac-bc;
 const aGym=a.set==="gym1"||a.set==="gym2",bGym=b.set==="gym1"||b.set==="gym2";
-if(aGym&&bGym){const ar=gymLeaderRank(a),br=gymLeaderRank(b);if(ar!==br)return ar-br;if(ar===9){const ai=UNASSIGNED_GYM_ORDER.indexOf(a.name),bi=UNASSIGNED_GYM_ORDER.indexOf(b.name);if(ai!==bi)return (ai<0?999:ai)-(bi<0?999:bi)}return gymLeaderCardType(a)-gymLeaderCardType(b)||EXTRA_ORDER.indexOf(a.set)-EXTRA_ORDER.indexOf(b.set)||Number(a.number)-Number(b.number)}
+if(aGym&&bGym){const ar=gymLeaderRank(a),br=gymLeaderRank(b);if(ar!==br)return ar-br;if(ar===4||ar===5){const special=a.name==="Transparent Walls"||a.name==="Warp Point";const specialB=b.name==="Transparent Walls"||b.name==="Warp Point";if(special!==specialB)return special?-1:1}if(ar===9){const ai=UNASSIGNED_GYM_ORDER.indexOf(a.name),bi=UNASSIGNED_GYM_ORDER.indexOf(b.name);if(ai!==bi)return (ai<0?999:ai)-(bi<0?999:bi)}return gymLeaderCardType(a)-gymLeaderCardType(b)||EXTRA_ORDER.indexOf(a.set)-EXTRA_ORDER.indexOf(b.set)||Number(a.number)-Number(b.number)}
 const as=EXTRA_ORDER.indexOf(a.set),bs=EXTRA_ORDER.indexOf(b.set);
 if(as!==bs)return as-bs;
 const energyOrder=c=>c.category==="Energy"?({"Grass":1,"Fire":2,"Water":3,"Lightning":4,"Psychic":5,"Fighting":6,"Double Colorless":7,"Potion Energy":17,"Full Heal Energy":81,"Rainbow Energy":82}[c.name]??Number(c.number)):Number(c.number);
