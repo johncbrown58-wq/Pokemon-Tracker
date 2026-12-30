@@ -28,7 +28,7 @@ async function load(){try{const [a,b,c]=await Promise.all([fetch("./cards.json",
 {leader:"Erika",names:["Erika","Erika's Maids","Erika's Perfume","Erika's Kindness","Charity","Good Manners"],gym:"Celadon City Gym"},
 {leader:"Koga",names:["Koga","Koga's Ninja Trick"],gym:"Fuchsia City Gym"},
 {leader:"Sabrina",names:["Sabrina","Sabrina's ESP","Sabrina's Gaze","Sabrina's Psychic Control"],gym:"Saffron City Gym"},
-{leader:"Blaine",names:["Blaine","Blaine's Quiz #1","Blaine's Quiz #2","Blaine's Quiz #3","Blaine's Last Resort","Blaine's Gamble","Fervor"],gym:"Cinnabar City Gym"},
+{leader:"Blaine",names:["Blaine","Blaine's Quiz #1","Blaine's Quiz #2","Blaine's Quiz #3","Blaine's Gamble","Fervor","Blaine's Last Resort"],gym:"Cinnabar City Gym"},
 {leader:"Giovanni",names:["Giovanni","Giovanni's Last Resort"],gym:"Viridian City Gym"}
 ];
 const gymRocketNames=["The Rocket's Training Gym","Minion of Team Rocket","Rocket's Minefield Gym","Rocket's Secret Experiment"];
