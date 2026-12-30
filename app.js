@@ -32,7 +32,8 @@ async function load(){try{const [a,b,c]=await Promise.all([fetch("./cards.json",
 {leader:"Giovanni",names:["Giovanni","Giovanni's Last Resort"],gym:"Viridian City Gym"}
 ];
 const gymRocketNames=["The Rocket's Training Gym","Minion of Team Rocket","Rocket's Minefield Gym","Rocket's Secret Experiment"];
-const UNASSIGNED_GYM_ORDER=["Recall","Tickling Machine","Trash Exchange","Energy Flow","Master Ball","Max Revive","No Removal Gym","Narrow Gym","Chaos Gym","Resistance Gym"];\nconst gymLeaderRank=c=>{if(c.name==="Transparent Walls")return 4;if(c.name==="Warp Point")return 5;const group=GYM_TRAINER_GROUPS.findIndex(g=>g.names.includes(c.name));if(group>=0)return group;const gym=GYM_TRAINER_GROUPS.findIndex(g=>g.gym===c.name);if(gym>=0)return gym;if(gymRocketNames.includes(c.name))return 8;return 9};
+const UNASSIGNED_GYM_ORDER=["Recall","Tickling Machine","Trash Exchange","Energy Flow","Master Ball","Max Revive","No Removal Gym","Narrow Gym","Chaos Gym","Resistance Gym"];
+const gymLeaderRank=c=>{if(c.name==="Transparent Walls")return 4;if(c.name==="Warp Point")return 5;const group=GYM_TRAINER_GROUPS.findIndex(g=>g.names.includes(c.name));if(group>=0)return group;const gym=GYM_TRAINER_GROUPS.findIndex(g=>g.gym===c.name);if(gym>=0)return gym;if(gymRocketNames.includes(c.name))return 8;return 9};
 const gymLeaderCardType=c=>GYM_TRAINER_GROUPS.some(g=>g.gym===c.name)?1:0;
 extraCards.sort((a,b)=>{
 const ac=a.category==="Energy"?0:1,bc=b.category==="Energy"?0:1;
